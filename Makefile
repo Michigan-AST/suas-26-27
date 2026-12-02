@@ -68,14 +68,19 @@ $(VENV)/.requirements-installed: requirements.txt Makefile | $(VENV_PYTHON)
 # Stop with: docker stop suas-px4-sitl  (or make down)
 sitl:
 	@set -eu; \
-	CURRENT_PX4_COMMIT="$$(git -C src/PX4-Autopilot rev-parse HEAD 2>/dev/null || true)"; \
-	TARGET_PX4_COMMIT="$$(git -C src/PX4-Autopilot rev-parse "$(PX4_VERSION)^{commit}" 2>/dev/null || true)"; \
-	if [ ! -f "src/PX4-Autopilot/Makefile" ] || [ -z "$$CURRENT_PX4_COMMIT" ] || [ "$$CURRENT_PX4_COMMIT" != "$$TARGET_PX4_COMMIT" ]; then \
-		echo "Initializing or updating PX4 submodules for $(PX4_VERSION)..."; \
-		git submodule update --init --recursive; \
-		git -C src/PX4-Autopilot checkout "$(PX4_VERSION)"; \
-		git -C src/PX4-Autopilot submodule update --init --recursive; \
+	if [ ! -e "$(PX4_SRC)/.git" ]; then \
+		echo "Cloning PX4-Autopilot $(PX4_VERSION)..."; \
+		git clone --branch "$(PX4_VERSION)" https://github.com/PX4/PX4-Autopilot.git "$(PX4_SRC)"; \
 	fi; \
+	CURRENT_PX4_COMMIT="$$(git -C "$(PX4_SRC)" rev-parse HEAD)"; \
+	if ! TARGET_PX4_COMMIT="$$(git -C "$(PX4_SRC)" rev-parse --verify "$(PX4_VERSION)^{commit}" 2>/dev/null)"; then \
+		git -C "$(PX4_SRC)" fetch origin "$(PX4_VERSION)"; \
+		TARGET_PX4_COMMIT="$$(git -C "$(PX4_SRC)" rev-parse --verify 'FETCH_HEAD^{commit}')"; \
+	fi; \
+	if [ "$$CURRENT_PX4_COMMIT" != "$$TARGET_PX4_COMMIT" ]; then \
+		git -C "$(PX4_SRC)" checkout --detach "$$TARGET_PX4_COMMIT"; \
+	fi; \
+	git -C "$(PX4_SRC)" submodule update --init --recursive; \
 	if [ "$(REBUILD)" = "1" ] || ! docker image inspect "$(SITL_IMAGE)" >/dev/null 2>&1; then \
 		echo "Building Docker image $(SITL_IMAGE)..."; \
 		docker build -t "$(SITL_IMAGE)" -f "$(SITL_DOCKERFILE)" .; \

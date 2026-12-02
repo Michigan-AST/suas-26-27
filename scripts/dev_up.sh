@@ -65,6 +65,10 @@ if ! command -v docker >/dev/null 2>&1; then
     echo "Docker is required and must be running." >&2
     exit 1
 fi
+if ! docker info >/dev/null; then
+    echo "[docker] Start Docker Desktop or the Docker daemon, then retry make up." >&2
+    exit 1
+fi
 
 make venv
 open_host_apps
