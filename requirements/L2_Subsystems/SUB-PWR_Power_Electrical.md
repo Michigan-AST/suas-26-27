@@ -1,45 +1,26 @@
-# SUB-PWR — Power and Electrical Subsystem (L2)
+# SUB-PWR — Power and Electrical Subsystem (L2, Fixed-Wing / SUAS 2027)
 
-**Scope.** Battery packs and pack architecture, power distribution, avionics power conversion,
-wiring, connectors, current and voltage sensing, and the propulsion power disconnect.
+**Scope.** Sub-100 Wh commercial lithium battery packs, parallel isolation distribution, ESC power
+wiring, isolated redundant avionics BEC (Pixhawk + SBC + camera), current/voltage sensing, and the
+physical propulsion power disconnect.
 
-**Parent L1 requirements.** MAST-L1-05 (energy), MAST-L1-21 (battery packaging),
-MAST-L1-12 (thermal), MAST-L1-24 (propeller interlock).
+**Parent L1 requirements.** `MAST-L1-05`, `MAST-L1-21`, `MAST-L1-12`, `MAST-L1-24`.
 
 ---
 
 ## Design-driving analysis
 
-### The sub-100 Wh rule forces a multi-pack architecture
-
-The 75 points for all-packs-below-100 Wh is the largest single sub-item in Design for Rapid
-Response — larger than the weight component, larger than any sizing tier. It constrains pack
-*packaging*, not total energy: the handbook places no limit on installed capacity or on the
-number of packs.
-
-Requiring 330 Wh installed (L1 Appendix B) across packs each below 100 Wh means at least four
-packs. Two architecture options follow, and they are not equivalent:
-
-**Series-connected packs.** Four 82.5 Wh packs in series at, say, 6S each gives 24S — far too
-high for typical ESCs. Practical series arrangements use 3S or 4S packs to reach 12S or 16S.
-Series connection means a single cell failure disables the whole string, and pack-to-pack
-capacity mismatch causes the weakest pack to limit usable energy.
-
-**Parallel-connected packs.** Four 6S packs in parallel at 82.5 Wh each gives 22.2 V nominal
-and 330 Wh. Parallel is fault-tolerant and allows any pack to be swapped between flights, but
-requires either matched packs or per-pack isolation diodes or FETs to prevent inter-pack current
-surges when connecting packs at different states of charge.
-
-The requirements below mandate per-pack isolation because the alternative — hand-matching pack
-voltages under a 45-minute clock with two operators — is an operational error waiting to happen
-on competition day.
-
-### Peak current occurs at the worst moment
-
-Hover draws 1166 W. At a 22.2 V nominal bus that is 52 A, but at end-of-discharge the pack sags
-toward 19.8 V, so the current rises to 59 A — and the highest-power hover of the mission is the
-final landing, at the lowest state of charge. Sizing the wiring and C-rating for nominal voltage
-understates the real peak by about 13%.
+1. **Fixed-wing dramatically reduces battery mass:** Without VTOL hover (1166 W), our fixed-wing
+   mission consumes **~172 Wh** (target 10 lb empty + 3 lb payload, 207 Wh w/ 20% reserve → **≥ 230 Wh
+   installed**). Using **three commercial packs of ~80–95 Wh each** (each strictly **< 100 Wh** for
+   `L0-VEH-13`) provides **240–285 Wh** at **~1.3–1.5 kg** — saving ~0.4–0.5 kg vs. the old 4-pack
+   VTOL concept and directly supporting the 2027 ≤ 10 lb weight tier.
+2. **Parallel per-pack isolation:** Connecting 3 packs in parallel through ideal-diode/FET isolation
+   allows connecting packs in any order under the 45-min clock without inter-pack surge currents
+   and keeps the plane flying if a single pack drops out.
+3. **Avionics bus isolation is critical for RPi 5 / SBC reliability:** High-throttle climb draws
+   ~30–55 A on the propulsion bus. A dedicated, filtered **5 V / ≥ 5 A BEC** (separate from the ESC
+   BEC) prevents voltage-sag reboots of the SBC (which would wipe out Area Recon + Drop) or Pixhawk.
 
 ---
 
@@ -47,17 +28,17 @@ understates the real peak by about 13%.
 
 | ID | Requirement | Parents | Rationale |
 |---|---|---|---|
-| MAST-L2-PWR-01 | The power system shall provide at least 330 Wh of installed capacity, with at least 293 Wh usable, using cells of at least 180 Wh/kg specific energy so that total pack mass does not exceed 1.83 kg. | L1-05, L1-21, L1-01 | From L1 Appendix B: 244 Wh mission energy plus 20% reserve, at 95% usable depth of discharge. The mass allocation depends on the specific energy figure; a lower value directly breaks the 15 lb target. |
-| MAST-L2-PWR-02 | Every individually packaged battery shall have a rated capacity below 100 Wh, verified against manufacturer specification, and shall use a commercially available lithium chemistry rather than an exotic or experimental one. | L0-VEH-13, L1-21, L0-VEH-01 | Worth 75 points. "Individually packaged" is the operative phrase: a pack is what the judge can pick up as one unit. The handbook prohibits exotic batteries and reserves the right to deny any option judged high risk. |
-| MAST-L2-PWR-03 | Battery packs shall be connected with per-pack isolation, implemented with ideal-diode or FET-based controllers rather than plain Schottky diodes, such that packs at differing states of charge can be connected in any order without inter-pack surge current and a single pack fault does not disable the aircraft. | L1-21, L0-MSN-01 | Operational robustness under a 45-minute clock with two operators; removes pack voltage matching from the setup procedure entirely. At 15 A per pack a Schottky drop of 0.4 V dissipates 6 W per pack and wastes about 8 Wh over the mission. |
-| MAST-L2-PWR-04 | The power system shall deliver at least 59 A continuous at end-of-discharge voltage without exceeding conductor or connector ratings, with each pack rated for at least 1.5x its share of that peak and all wiring sized for a conductor temperature rise not exceeding 30 °C above 43.3 °C ambient. | L2-PRP-01, L1-12 | Sized at sagged voltage, not nominal; the peak hover occurs at the final landing when the pack is nearly empty. The 1.5x margin covers pack aging, cell imbalance, and elevated temperature. Peak current and peak ambient coincide, which is when insulation is most at risk. |
-| MAST-L2-PWR-05 | Each battery pack shall be brightly coloured, or wrapped in brightly coloured tape, for identification in a crash. | L0-VEH-05 | Explicit rule, inspected. |
-| MAST-L2-PWR-06 | Each battery pack shall be removable and installable by hand, without tools and without disassembly of any structural joint, in under 15 s per pack, using polarity-protected connectors rated for at least 500 mating cycles. | L0-VEH-05, L1-21, L1-03 | The rule requires no vehicle deconstruction. The 15 s figure keeps four packs inside the 180 s assembly budget. Packs are removed after every flight across a season of testing. |
-| MAST-L2-PWR-07 | The avionics bus shall be electrically isolated from the propulsion bus such that propulsion current transients do not brown out avionics, compute, or imaging payload, and shall supply at least 5 A at 5 V plus the compute module rail at no less than 90% combined efficiency. | L1-12, L2-PER-20 | A compute reset during hover costs the map and the detections; a flight controller reset costs the aircraft. Sized for flight controller, GNSS, radios, camera, and inference compute concurrently. |
-| MAST-L2-PWR-08 | The avionics bus shall be supplied with redundancy such that failure of any single regulator does not remove power from the flight controller. | L0-SAF-01, L1-16 | Failsafe behaviour is meaningless if the controller executing it is unpowered. |
-| MAST-L2-PWR-09 | Battery pack temperature shall remain below manufacturer limits during the full mission discharge at 43.3 °C ambient in direct sunlight, monitored on at least one pack and logged at no less than 1 Hz. | L1-12, L0-SAF-08 | Both a performance and a safety requirement; swollen or hot packs must be removed from use per the handbook. Logged history makes degradation visible before it becomes a safety event. |
-| MAST-L2-PWR-10 | The system shall measure and report pack voltage, current, and consumed capacity to the GCS at no less than 2 Hz, with current and voltage sensing accurate to 1%. | L1-05, L2-GCS-04 | The 20% reserve is only meaningful if the GCS Operator can see it approaching, and the operator cannot do anything else in flight but watch. 1% error over a 244 Wh mission is 2.4 Wh. |
-| MAST-L2-PWR-11 | The system shall provide a manual, visually unambiguous propulsion power disconnect, operable without tools, that removes power from all motors while leaving avionics powered, and whose state is identifiable from outside every propeller arc. | L1-24, L0-VEH-08 | Explicitly inspected; enables ground work and preflight checks without a live propeller arc. An operator must be able to confirm it is safe *before* approaching, not after. |
-| MAST-L2-PWR-12 | Battery documentation including specifications, MSDS, and manufacturer disposal procedures shall be available in hard copy on site for every pack used, with LiPo-safe bags adequate for every pack on the ground equipment manifest. | L0-SAF-08 | Required submission and an on-site inspection item. |
-| MAST-L2-PWR-13 | No battery shall be swapped, charged, or otherwise serviced while on the Mission Clock. | L0-VEH-09 | Explicit rule. Reinforces that MAST-L2-PWR-01 must close on a single load. |
-| MAST-L2-PWR-14 | Wiring and connectors shall be secured such that no conductor, connector, or retention component can depart the aircraft in flight. | L0-VEH-07, L1-23 | 10% penalty per item. |
+| MAST-L2-PWR-01 | Provide **≥ 240 Wh** installed capacity (scaled up if finalized CAD MTOW > 13 lb loaded) using high-specific-energy commercial cells (≥ 180 Wh/kg) to keep total battery mass ≤ 1.50 kg. | L1-05, L1-21, L1-01 | Closes fixed-wing L1 Appendix B energy budget + 20% reserve while chasing 10 lb weight tier. |
+| MAST-L2-PWR-02 | Keep every individually packaged battery pack strictly **≤ 100 Wh** using commercial lithium chemistry (no exotic/experimental cells). | L0-VEH-13, L1-21, L0-VEH-01 | Required for Rapid Response battery points and safety approval. |
+| MAST-L2-PWR-03 | Parallel-connect propulsion packs through ideal-diode/FET isolation so packs at slightly different voltages connect safely without surges and a single pack fault never cuts total propulsion. | L1-21, L0-MSN-01 | Eliminates manual voltage-matching delays on the 45-min clock. |
+| MAST-L2-PWR-04 | Size conductors, connectors, and C-rating for peak climb current at end-of-discharge sagged voltage (≥ 1.5× peak climb current margin) with wire temperature rise ≤ 30 °C above 43.3 °C ambient. | L2-PRP-03, L1-12 | Ensures safe go-around climb at low SoC in 110 °F Tulsa heat. |
+| MAST-L2-PWR-05 | Wrap or color all battery packs brightly for rapid crash identification. | L0-VEH-05 | Explicitly inspected rule. |
+| MAST-L2-PWR-06 | Allow hand removal/installation of every pack without tools or structural disassembly in ≤ 15 s/pack using polarity-keyed connectors (e.g., XT60/XT90). | L0-VEH-05, L1-21, L1-03 | Fits inside 180 s tool-free assembly and satisfies non-embedded battery rule. |
+| MAST-L2-PWR-07 | Isolate the avionics/compute power rail from propulsion bus transients, supplying clean **5 V / ≥ 5 A** (for SBC + camera + servos) plus dedicated Pixhawk power at ≥ 90% efficiency. | L1-12, L2-PER-20 | Prevents SBC (RPi 5 / Jetson) brownout resets during climbout or go-around. |
+| MAST-L2-PWR-08 | Provide redundant power feed to the Pixhawk flight controller so no single regulator failure removes flight control or failsafe execution. | L0-SAF-01, L1-16 | Failsafes require uninterrupted flight-controller power. |
+| MAST-L2-PWR-09 | Keep battery pack temperature within manufacturer limits during full discharge at 43.3 °C ambient; monitor and log pack temperature at ≥ 1 Hz. | L1-12, L0-SAF-08 | Early thermal warning and battery health tracking. |
+| MAST-L2-PWR-10 | Measure and stream pack voltage, current, and consumed Wh to Pixhawk and GCS at ≥ 2 Hz with ≤ 1% accuracy. | L1-05, L2-GCS-04 | Drives accurate 20% lap-curtailment logic (`MAST-L2-ASW-17`). |
+| MAST-L2-PWR-11 | Provide a tool-free, visually obvious physical propulsion power disconnect (arming plug) reachable from outside the propeller arc that cuts motor power while leaving avionics powered. | L1-24, L0-VEH-08 | Explicitly inspected; software disarm is insufficient. |
+| MAST-L2-PWR-12 | Maintain hard-copy battery specs, MSDS, disposal procedures, and LiPo-safe bags on site for every pack. | L0-SAF-08 | Mandatory safety inspection gate. |
+| MAST-L2-PWR-13 | Complete the entire mission on one battery load (no swapping or charging while on the Mission Clock). | L0-VEH-09 | Explicit rule. |
+| MAST-L2-PWR-14 | Strain-relieve and retain all wiring harnesses and connectors so nothing can come loose or depart in flight. | L0-VEH-07, L1-23 | Prevents 10% FOD penalty and in-flight power loss. |

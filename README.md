@@ -1,6 +1,24 @@
 # suas-26-27
 
-Code and documentation for the M-AST 2026-27 drone for the S.U.A.S competition.
+Code and documentation for the M-AST 2026–27 **conventional fixed-wing (HTOL)** aircraft for the **SUAS 2027** competition (*"Discover the Unknown"* — Oct 1–4, 2027, Tulsa, OK).
+
+## Documentation & System Baseline
+
+All active engineering documentation reflects our **Fixed-Wing HTOL + SUAS 2027** baseline (the previous 2026 Tailsitter VTOL requirements are archived in [`requirements/archive/2026_vtol/`](requirements/archive/2026_vtol/)).
+
+| Document | Description |
+|---|---|
+| [`requirements/README.md`](requirements/README.md) | Requirements overview, ID scheme, and key SUAS 2027 fixed-wing design drivers |
+| [`requirements/L0_Competition_Requirements.md`](requirements/L0_Competition_Requirements.md) | SUAS 2027 Primer + carry-over 2026 competition rules |
+| [`requirements/L1_System_Requirements.md`](requirements/L1_System_Requirements.md) | Fixed-wing system requirements, mission clock budget, and fixed-wing energy budget |
+| [`requirements/L2_Subsystems/`](requirements/L2_Subsystems/) | Subsystem specifications (`AIR`, `PRP`, `PWR`, `GNC`, `COM`, `PLD`, `PER`, `ASW`, `GCS`, `OPS`) |
+| [`requirements/Requirements_Traceability_Matrix.csv`](requirements/Requirements_Traceability_Matrix.csv) | Full L0 → L1 → L2 traceability with verification methods, status, and owners |
+| [`docs/Risk_Register.md`](docs/Risk_Register.md) | Living FMEA / Likelihood × Severity risk register (`SW`, `HW`, `OPS`) |
+| [`docs/architecture/ICD_Hardware_Software.md`](docs/architecture/ICD_Hardware_Software.md) | Hardware–Software Interface Control Document (Pixhawk, SBC, camera sync, payload, power, RF, GCS) |
+| [`docs/architecture/Budgets.md`](docs/architecture/Budgets.md) | Living Mass (10 lb target), Energy, Mission Clock, Geolocation, and Fixed-Wing Drop CEP budgets |
+| [`docs/Open_Questions_Organizers.md`](docs/Open_Questions_Organizers.md) | Open rule questions to verify against the full SUAS 2027 Team Handbook |
+
+---
 
 ## Prerequisites
 

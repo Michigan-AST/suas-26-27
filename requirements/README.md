@@ -1,7 +1,13 @@
-# MAST — SUAS 2026 Requirements Baseline
+# MAST — SUAS 2027 Requirements Baseline (Fixed-Wing HTOL)
 
-Requirements for a **tailsitter VTOL** entry to the 2026 Student Unmanned Aerial Systems
-competition, decomposed from the competition handbook down to subsystem level.
+Requirements for MAST's **conventional fixed-wing (HTOL)** entry to the **SUAS 2027** Student
+Unmanned Aerial Systems competition (October 1–4, 2027, Skyway Range, Tulsa, OK), decomposed from the
+SUAS 2027 Primer and carry-over SUAS 2026 Team Handbook rules down to subsystem level.
+
+> **Baseline note:** The previous Tailsitter VTOL / SUAS 2026 baseline is preserved untouched under
+> [`archive/2026_vtol/`](archive/2026_vtol/). Items awaiting publication of the full **SUAS 2027
+> Team Handbook** are explicitly tagged `[Carry-over 2026 — verify in 2027 Handbook]` so nothing is
+> guessed or silently assumed.
 
 ---
 
@@ -9,122 +15,71 @@ competition, decomposed from the competition handbook down to subsystem level.
 
 | File | Contents |
 |---|---|
-| `L0_Reconciliation_Notes.md` | Differences between the original CSV summary and the official handbook. **Read this first** — it documents two inverted constraints and five open questions for the judges. |
-| `L0_Competition_Requirements.md` | 91 externally imposed competition requirements, each traced to a handbook section and tagged RULE, SCORE, or INFO. |
-| `L1_System_Requirements.md` | 28 system-level requirements, plus the mission clock budget and energy budget that most of them derive from. |
-| `L2_Subsystems/` | Ten subsystem documents containing 170 L2 subsystem requirements. |
-| `Requirements_Traceability_Matrix.csv` | All 289 requirements with their parent links, for spreadsheet review and coverage auditing. |
-| `System Requirements Review - Sheet1.csv` | Original summary. Superseded by the L0 document; retained for history. |
-| `2026_SUAS_HANDBOOK.pdf` | Official handbook. Has no extractable text layer, so the baseline was taken from the published web version. |
+| [`L0_Competition_Requirements.md`](L0_Competition_Requirements.md) | Externally imposed competition requirements from the SUAS 2027 Primer + carry-over 2026 safety/flight rules, tagged `RULE`, `SCORE`, or `INFO`. |
+| [`L1_System_Requirements.md`](L1_System_Requirements.md) | System-level requirements for our fixed-wing aircraft, plus the mission clock and fixed-wing energy budgets that drive them. |
+| [`L2_Subsystems/`](L2_Subsystems/) | Ten subsystem requirement specs scrubbed for fixed-wing HTOL and SUAS 2027 tasks. |
+| [`Requirements_Traceability_Matrix.csv`](Requirements_Traceability_Matrix.csv) | Full L0 → L1 → L2 traceability matrix including **Verification Method**, **Status**, and **Owner** columns. |
+| [`../docs/Risk_Register.md`](../docs/Risk_Register.md) | Living FMEA / Likelihood × Severity risk register (`SW`, `HW`, `OPS`). |
+| [`../docs/architecture/ICD_Hardware_Software.md`](../docs/architecture/ICD_Hardware_Software.md) | Hardware–Software Interface Control Document (Pixhawk, SBC, camera sync, payload bay, power, RF, GCS). |
+| [`../docs/architecture/Budgets.md`](../docs/architecture/Budgets.md) | Living Mass, Fixed-Wing Energy, Mission Clock, Geolocation, and Fixed-Wing Ballistic Drop CEP budgets. |
+| [`../docs/Open_Questions_Organizers.md`](../docs/Open_Questions_Organizers.md) | Open rule questions to verify against the full SUAS 2027 Team Handbook and with organizers. |
 
 ## Subsystem documents
 
-| Code | Subsystem | L2 count |
+| Code | Subsystem | File |
 |---|---|---|
-| `AIR` | Airframe and Structures | 18 |
-| `PRP` | Propulsion and Transition | 16 |
-| `PWR` | Power and Electrical | 14 |
-| `GNC` | Avionics, Guidance, Navigation and Control | 19 |
-| `COM` | Communications | 15 |
-| `PLD` | Payload Delivery | 18 |
-| `PER` | Imaging and Perception | 20 |
-| `ASW` | Autonomy and Flight Software | 19 |
-| `GCS` | Ground Control Station | 14 |
-| `OPS` | Ground Support and Operations | 17 |
+| `AIR` | Airframe and Structures (Fixed-Wing) | [`L2_Subsystems/SUB-AIR_Airframe_Structures.md`](L2_Subsystems/SUB-AIR_Airframe_Structures.md) |
+| `PRP` | Propulsion (Single-Prop Fixed-Wing) | [`L2_Subsystems/SUB-PRP_Propulsion_Transition.md`](L2_Subsystems/SUB-PRP_Propulsion_Transition.md) |
+| `PWR` | Power and Electrical | [`L2_Subsystems/SUB-PWR_Power_Electrical.md`](L2_Subsystems/SUB-PWR_Power_Electrical.md) |
+| `GNC` | Avionics, Guidance, Navigation and Control | [`L2_Subsystems/SUB-GNC_Avionics_GNC.md`](L2_Subsystems/SUB-GNC_Avionics_GNC.md) |
+| `COM` | Communications | [`L2_Subsystems/SUB-COM_Communications.md`](L2_Subsystems/SUB-COM_Communications.md) |
+| `PLD` | Payload Delivery (Fixed-Wing Ballistic Drop) | [`L2_Subsystems/SUB-PLD_Payload_Delivery.md`](L2_Subsystems/SUB-PLD_Payload_Delivery.md) |
+| `PER` | Imaging and Perception (Area Reconnaissance) | [`L2_Subsystems/SUB-PER_Imaging_Perception.md`](L2_Subsystems/SUB-PER_Imaging_Perception.md) |
+| `ASW` | Autonomy and Flight Software | [`L2_Subsystems/SUB-ASW_Autonomy_Flight_Software.md`](L2_Subsystems/SUB-ASW_Autonomy_Flight_Software.md) |
+| `GCS` | Ground Control Station | [`L2_Subsystems/SUB-GCS_Ground_Control_Station.md`](L2_Subsystems/SUB-GCS_Ground_Control_Station.md) |
+| `OPS` | Ground Support and Operations | [`L2_Subsystems/SUB-OPS_Ground_Support_Operations.md`](L2_Subsystems/SUB-OPS_Ground_Support_Operations.md) |
 
 ---
 
 ## Identifier scheme
 
-```
+```text
 L0-<DOMAIN>-<nn>            Competition requirement, externally imposed
 MAST-L1-<nn>                System requirement
 MAST-L2-<SUB>-<nn>          Subsystem requirement
 ```
 
-L0 domains are `ELG` (eligibility), `DOC` (documentation), `REG` (regulatory), `VEH` (vehicle),
-`SAF` (safety), `FLT` (flight performance), `MSN` (mission conduct), `END` (endurance task),
-`OPR` (operators task), `MAP` (mapping task), `SDD` (search detect deliver task), `GCS`, and
-`PEN` (penalties).
-
-IDs are permanent. A requirement that is withdrawn is marked superseded rather than deleted, and
-numbers are never reused. Within a document, parents are sometimes written in short form
-(`L1-17` rather than `MAST-L1-17`); the traceability matrix always uses full form.
-
-**L2 is the lowest level in this baseline.** It stops at "what each subsystem must achieve" and
-deliberately leaves "which part to buy and how to wire it" to the subsystem leads. Where a
-component-level choice genuinely determines whether an L2 requirement can be met — a
-tailsitter-capable autopilot, hardware capture timestamping, keyed rotor positions, measured
-rather than estimated payload ballistics — that constraint is stated inside the relevant L2
-requirement rather than spun out as a separate item to track.
-
-## How to use this baseline
-
-Each requirement states a parent and a rationale. The rationale exists so that when a
-requirement becomes inconvenient — and the mass and cruise-speed requirements will — you can
-see what it is protecting and make an informed decision instead of quietly relaxing it. If you
-change a requirement value, update the rationale in the same edit.
-
-Two things are deliberately absent because they were not requested: verification methods
-(inspection, analysis, demonstration, test) per requirement, and formal mass, power, and RF link
-budgets as standalone artifacts. Simplified mass, energy, and timeline analyses appear inline in
-`L1_System_Requirements.md` where they were needed to justify a number. Both additions are
-straightforward to layer on.
+**IDs are permanent.** Requirements retired when transitioning from Tailsitter VTOL → Fixed-Wing HTOL
+or SUAS 2026 → SUAS 2027 are marked **`SUPERSEDED`** rather than deleted, and numbers are never
+reused. This guarantees every `MAST-L2-*` and `L0-*` reference inside `scripts/`, `sim/`, and
+`tests/` remains permanently valid.
 
 ---
 
-## Where the design is tightest
+## Where the design is tightest (Fixed-Wing + SUAS 2027)
 
-Five findings came out of the decomposition and are worth carrying into design reviews.
-
-**Mass is the binding constraint, not endurance.** The 15 lb target leaves roughly 7 lb for
-airframe, propulsion, avionics, and payload bay once 4 lb of battery and up to 4 lb of delivery
-payloads are accounted for. Every other requirement gets harder as mass grows, because hover
-power scales with weight to the 1.5 power. `MAST-L1-01` should be the standing agenda item.
-
-**The 45-minute clock, not battery energy, limits lap count.** The mission clock budget in
-`L1_System_Requirements.md` Appendix A closes with only 60 seconds of margin, and it is what
-sets the 25 m/s cruise requirement. Because Flight Endurance scores as the square of lap count,
-schedule slip converts directly and non-linearly into lost points.
-
-**Payload delivery does not close without active wind compensation.** Release must be above
-150 ft AGL and freefall is prohibited, so the payload drifts under a drag device. At the average
-14 mph wind, an uncompensated drop lands 2 to 4 times further from the target than the scoring
-radius allows, depending on the retardant. The analysis and the resulting error budget are in
-`L2_Subsystems/SUB-PLD_Payload_Delivery.md`.
-
-**Hover gust rejection is the configuration's main exposure.** A tailsitter presents its whole
-wing as a sail in hover, and a 22 mph gust produces a side force equal to 63% of the aircraft's
-weight, resisted only by differential rotor thrust. This is why `MAST-L2-PRP-04` specifies a
-control moment rather than just a thrust-to-weight ratio. The handbook sets no wind limit at
-all, so there is no rule protecting you here.
-
-**Two operators is effectively mandatory, and it forces full automation.** Four operators, the
-maximum the rules allow, scores zero. With two operators who may do nothing but safety-pilot and
-supervise while airborne, there is nobody to stitch a map or pick a target, so the entire
-perception and delivery chain must be autonomous. This single scoring rule shapes the software
-architecture more than any technical consideration.
-
-Two places where the configuration pays off are worth stating too, since they belong in the
-Technical Design Report. Releasing from hover removes the forward-throw term from the delivery
-problem that a fixed-wing team cannot escape. And VTOL capability means the team can be assigned
-either runway, including the 40 x 40 ft VTOL-only pad, whereas conventional aircraft are
-restricted to one.
-
----
-
-## Coverage notes
-
-Every L0 requirement tagged RULE or SCORE that constrains the aircraft or its operation has at
-least one derived child. The following L0 items are intentionally not decomposed because they
-are programmatic or documentation obligations rather than engineering requirements, and they are
-satisfied by team process rather than by design: `L0-ELG-01`, `L0-ELG-02`, `L0-ELG-05`,
-`L0-ELG-06`, `L0-DOC-01`, `L0-DOC-02`. `L0-VEH-04` (heavier-than-air, untethered) and
-`L0-SDD-12` (judges may occupy the Search Boundary) are satisfied inherently by the
-configuration. This list is stated explicitly so that a coverage audit of the traceability
-matrix does not read these as gaps.
-
-The five open questions in `L0_Reconciliation_Notes.md` each affect a requirement value and
-should be resolved with organisers before design freeze. The most consequential is the first:
-whether the 3-minute unpack demonstration runs on the Mission Clock, which determines whether
-`MAST-L1-03` and `MAST-L2-OPS-03` can be relaxed from 2 people to 4.
+1. **Area Reconnaissance is now the #1 task (30% of mission score).** Doubled from 2026's 15% Risk
+   Mapping, teams must deliver a high-quality orthomosaic **plus** a JSON report containing the
+   stranded hiker's location and attributes (**shirt color, pants color, nearby suitcase color**)
+   and the **best medical helicopter landing zone (LZ)** closest to the hiker — all via USB inside
+   the 45-minute clock.
+2. **Fixed-wing ballistic delivery of an undisclosed payload (15% of mission score).** Without
+   hover capability, releasing an unknown object (up to 3 lb, 11 × 9 × 4 in) under a retardant
+   device above 150 ft AGL into a 50 ft (15.2 m) radius does **not** close uncompensated (~35 m+
+   CEP). Closing the error budget requires a slow upwind pass, a 5+ Hz pitot-wind ballistic release
+   solver, a standardized carrier + fast-deploying decelerator characterized across 0.5–3 lb, and
+   an automatic release inhibit (`SUB-PLD`).
+3. **Full weight points tightened to ≤ 10 lb (excluding delivery object).** Dropping the heavy
+   4-rotor VTOL hover system and 4-pack hover battery eliminates ~1.5–2 kg compared to the 2026
+   tailsitter concept, making the 10 lb target achievable *only* if airframe, compute (e.g., RPi 5
+   + AI HAT+ vs. Jetson Orin Nano), and battery mass are tracked weekly (`Budgets.md`).
+4. **Tool-free assembly (< 3 min) is now mandatory for size points.** Combining carry-on luggage
+   breakdown with positive-locking, wear-resistant wing/tail joints and zero in-flight part
+   departure (10% penalty per item) is a core mechanical design driver (`SUB-AIR`, `SUB-OPS`).
+5. **Thermal envelope (110 °F / 43.3 °C in direct Oklahoma sun).** Load-bearing 3D-printed parts
+   cannot use PLA ($T_g \approx 55\text{–}60\,^\circ\text{C}$), and onboard compute + GCS screens
+   must operate without thermal throttling or glare-induced unreadability (`SUB-AIR`, `SUB-PER`,
+   `SUB-GCS`).
+6. **Two operators force full automation.** Safety Pilot and GCS Operator are barred from other
+   tasks while airborne, so survey capture, mapping, hiker/LZ recognition, JSON generation, and
+   ballistic release must run autonomously with zero cloud/internet dependency (`SUB-ASW`).

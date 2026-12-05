@@ -14,10 +14,14 @@ SPEED ?= $(PX4_SIM_SPEED_FACTOR)
 SITL_ARGS ?=
 
 # Camera + SUAS site world is the default mission path (CAMERA=0 for plain PX4 worlds).
-CAMERA ?= 1
+CAMERA ?= 0
 CAMERA_PORT ?= 8554
 # Built-in PX4 world name, or a custom ./worlds/<WORLD>.sdf (without .sdf). Used when CAMERA=0.
+ifeq ($(CAMERA),1)
 WORLD ?= suas_site
+else
+WORLD ?= moving_platform
+endif
 
 MISSION ?= mapping_sitl
 # Default CAPTURE = newest directory under captures/ (override with CAPTURE=... or positional arg)

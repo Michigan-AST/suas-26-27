@@ -27,8 +27,9 @@ WORKDIR /PX4-Autopilot
 # make px4_sitl gz_x500 (Make gazebo simulation for the x500 drone)
 
 ARG MODE="px4_sitl"
+ENV MODE=${MODE}
 
-CMD ["make", MODE, "gz_rc_cessna"]
+CMD ["/bin/sh", "-c", "exec make \"${MODE}\" gz_rc_cessna"]
 
 # to make for an ARM controller instead (like on the drone)
 # we have to run `make px4_fmu-v6x_default` instead of 

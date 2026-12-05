@@ -1,44 +1,27 @@
-# SUB-OPS — Ground Support and Operations Subsystem (L2)
+# SUB-OPS — Ground Support and Operations Subsystem (L2, Fixed-Wing / SUAS 2027)
 
-**Scope.** Transport containers, assembly procedures and tooling, ground handling and the
-tailsitter resting cradle, checklists, crew roles and training, safety equipment,
-documentation carried on site, and the deliverable submission process.
+**Scope.** Carry-on transport container, tool-free 3-min assembly procedure, fixed-wing runway
+handling, undisclosed payload weighing/loading workflow, checklists, 2-operator choreography,
+safety equipment, documentation binder, and configuration/mass control.
 
-**Parent L1 requirements.** MAST-L1-02 (stowed volume), MAST-L1-03 (assembly),
-MAST-L1-14 (two operators), MAST-L1-24 (propeller interlock), MAST-L1-27 (configuration
-control).
+**Parent L1 requirements.** `MAST-L1-02`, `MAST-L1-03`, `MAST-L1-14`, `MAST-L1-24`, `MAST-L1-27`.
 
 ---
 
 ## Design-driving analysis
 
-### Ground handling is a real subsystem for a tailsitter
-
-A tailsitter rests nose-up on its tail. That has three consequences that a conventional design
-never faces. The aircraft is tall and narrow, so it is tip-prone in exactly the wind conditions
-the mission requires. Its four rotors sit near head height or near the ground depending on the
-resting scheme, so the propeller-arc clearance rule (L0-VEH-08, a potential disqualification)
-becomes a ground-geometry problem rather than a procedural one. And it usually needs a cradle or
-stand, which is ground support equipment that must itself fit inside the MAST-L1-02 transport
-envelope and be deployed inside the 180 s assembly budget.
-
-### Two people, 180 seconds, no tools, and the clock is already running
-
-The compound operational requirement is the hardest thing in this subsystem. Per MAST-L1-03 the
-aircraft must go from stowed to flight-ready in 180 s, toolless, with 2 people — and per
-L0-MSN-01 nothing may be powered on before the Mission Clock starts, so GNSS acquisition,
-compass initialisation, autopilot boot, GCS boot, link establishment, and payload loading are
-all on the clock too. The L1 Appendix A budget allocates 420 s total for all of it.
-
-There is no slack for a procedure that is learned on the day. Rehearsal to a repeatable time is
-itself a requirement, stated below as MAST-L2-OPS-05.
-
-### Payload objects arrive at the start of the clock
-
-The beacon and water bottle are handed over at the start of Mission Time, along with the USB
-drive (L0-MSN-01). The bottle's exact dimensions are unknown until then, within the published
-2 to 2.5 in diameter and 5 to 6 in height range. Loading is therefore both time-critical and
-must tolerate an object the team has not previously handled.
+1. **Tool-free < 3 min unpack is mandatory for Size Points (2027):** Unlike 2026 where tool-free was
+   an optional +25 pt bonus, SUAS 2027 requires tool-free assembly in ≤ 180 s just to earn luggage
+   size points. Furthermore, nothing may power on before the 45-min Mission Clock starts, so
+   unpacking, wing/tail V-bar assembly, weighing/loading the unknown delivery object, GNSS lock,
+   lap version selection (of 2–3), and preflight must all finish cleanly inside our 420 s budget.
+2. **Simpler fixed-wing ground handling:** Dropping the tailsitter eliminates the tall wind-tipping
+   nose-up cradle and 4 exposed head-height rotors; standard tricycle/taildragger gear rests stably
+   on Runway 1 with a single nose propeller guarded by a physical arming plug.
+3. **Mass & 2027 deliverable discipline:** Chasing the tightened **≤ 10 lb** weight target requires a
+   single named Mass Properties owner tracking measured part weights weekly, and the 2027 Mission
+   Readiness deliverables (6-page TDR, Website, 1-page Engineering in Action, Poster, PoFR/PoPC
+   videos) must follow the Aug–Sep 2027 schedule.
 
 ---
 
@@ -46,20 +29,20 @@ must tolerate an object the team has not previously handled.
 
 | ID | Requirement | Parents | Rationale |
 |---|---|---|---|
-| MAST-L2-OPS-01 | All aircraft components and all ground support equipment required for assembly shall stow within a single 559 x 356 x 229 mm container, using custom foam or fixtures that locate each component in a defined position and present components in the order the assembly procedure consumes them. | L1-02, L0-VEH-10 | The sizing tier is scored against a single luggage envelope, and a cradle or assembly fixture that does not fit forfeits the points it was meant to enable. Defined positions make a 180 s assembly repeatable, make a missing component immediately visible, and packing order is one of the cheapest available reductions in assembly time variance. |
-| MAST-L2-OPS-02 | The assembly procedure shall require no tools of any kind, including no hex keys, no screwdrivers, and no torque tools. | L0-VEH-12, L1-03 | Worth 25 points, and a single tool in the procedure forfeits all of it. |
-| MAST-L2-OPS-03 | The assembly procedure shall be executable by 2 people in 180 s or less, ending with motors and control surfaces demonstrably operating. | L0-VEH-11, L1-03, L1-14 | The rules permit 4 personnel, but using non-operators conflicts with maximum Efficient Operators scoring. See open question 1 in `L0_Reconciliation_Notes.md`. |
-| MAST-L2-OPS-04 | The full setup sequence — unpack, assemble, load both payloads, power up, acquire GNSS, initialise compass, establish link, complete preflight checklist, and arm — shall be executable by 2 operators in 420 s or less from the start of the Mission Clock. | L0-MSN-01, L1-03, L2-GCS-12 | This is the allocation in the L1 Appendix A mission clock budget; exceeding it directly reduces available lap count. |
-| MAST-L2-OPS-05 | The setup and teardown procedures shall be rehearsed to a repeatable time with a demonstrated standard deviation not exceeding 15 s before the competition. | L2-OPS-04, L0-PEN-01 | Variance, not mean time, is what causes an overrun on the day. Overrun costs 0.5% of mission points per second. |
-| MAST-L2-OPS-06 | A ground cradle or resting structure shall support the aircraft in its hover attitude with a tipping margin of at least 1.5 against a 9.8 m/s gust on the full exposed area, keep all propeller arcs clear of the ground and personnel, permit vertical departure without interference or component removal, and allow payload loading with the aircraft in place. | L2-AIR-11, L1-24, L0-VEH-08, L1-09 | Tailsitter-specific. Propeller-arc violations may cause disqualification. The same gust force that drives the propulsion control-authority requirement also tries to tip the parked aircraft. A cradle requiring removal before launch adds a step inside the 420 s setup budget. |
-| MAST-L2-OPS-07 | The propulsion power disconnect or propeller restraint shall be engaged whenever any person is within any propeller arc, shall be the default state during all ground handling, and shall be reachable and verifiable from outside every propeller arc with the aircraft in its cradle. | L0-VEH-08, L1-24, L2-PWR-11 | The handbook states software disarm is insufficient and violation may cause disqualification. Making it the default rather than a step removes it from the list of things a rushed operator can skip. |
-| MAST-L2-OPS-08 | Written checklists shall exist for preflight, setup, payload loading, post-flight, battery handling, and emergency response, printed on weather-resistant material, mounted for hands-free reading during setup, and carried on site in hard copy. | L0-SAF-09, L2-GCS-14 | Checklists are explicitly named as required safety risk mitigation. Both operators have their hands occupied during a 180 s toolless assembly. |
-| MAST-L2-OPS-09 | The team shall carry PPE including gloves, eye protection, and hearing protection, plus a first aid kit and a fire extinguisher, on site at all times. | L0-SAF-09 | Explicit requirement, inspected. |
-| MAST-L2-OPS-10 | The team shall carry LiPo-safe bags adequate for every battery used, plus a bucket and sand for the handbook's prescribed failed-battery procedure, and shall maintain a battery log recording daily inspection for swelling, heat, leaking, venting, or deformation of every pack. | L0-SAF-08 | The handbook prescribes this exact containment method in the absence of manufacturer guidance, and daily inspection is mandated with affected packs removed from use and reported. |
-| MAST-L2-OPS-11 | The team shall carry hard copies of FAA registration, Remote ID documentation, the Safety Pilot's TRUST certificate, and battery specifications, MSDS, and disposal procedures for every battery. | L0-REG-01, L0-REG-02, L0-REG-03, L0-SAF-08 | Each is presented at safety inspection and at the flight line; a missing document prevents flight. |
-| MAST-L2-OPS-12 | The team shall designate exactly 2 operators, a Safety Pilot and a GCS Operator, declare them to judges before the mission, and ensure no other member communicates with or assists them while the aircraft is airborne. | L0-OPR-01, L0-OPR-02, L0-OPR-03, L1-14 | Worth 200 points; a violation terminates the mission. Assignments cannot change once the mission starts. |
-| MAST-L2-OPS-13 | The Safety Pilot shall hold a current FAA TRUST certificate and shall demonstrate manual flight proficiency in both hover and cruise modes, including manual recovery from a failed transition. | L0-REG-03, L0-DOC-04, L2-GNC-13 | A tailsitter is demanding to fly manually, and the Safety Pilot must be able to take over at any moment in either flight regime. Also required for the Proof of Pilot Competence Video. |
-| MAST-L2-OPS-14 | The team shall be able to secure all equipment against sudden precipitation and wind within 5 minutes, against a documented go/no-go criteria sheet defining the wind, temperature, and system-health conditions under which the team declines to fly or curtails the mission. | L0-SAF-10, L1-11, L2-ASW-17 | Explicit requirement to be prepared for sudden weather. The wind envelope is self-imposed because the rules impose none, so the decision to fly must be made against a pre-agreed standard rather than in the moment. |
-| MAST-L2-OPS-15 | All equipment shall be removable from the flight line tent area within 10 minutes, using the full team including non-operators. | L0-MSN-03, L0-OPR-03 | Teardown is separately timed and is the one phase where non-operators may help. |
-| MAST-L2-OPS-16 | A configuration record shall document the exact aircraft configuration submitted with the Proof of Flight Readiness Video, all subsequent changes shall be assessed against the 5% size and weight limit before implementation, and a single named person shall be accountable for mass properties tracking against the MAST-L1-01 budget. | L0-ELG-03, L1-27, L1-01 | 5% of a 15 lb aircraft is 0.75 lb, so changes must be assessed before, not after. Mass growth is the top system-level risk and needs a named owner rather than collective responsibility. |
-| MAST-L2-OPS-17 | Spares shall be carried for every component whose failure would prevent flight and which can be replaced without violating the design-lock rules. | L0-ELG-03, L0-DOC-03 | Replacement of damaged components is explicitly permitted after lock, so spares preserve the flight opportunity; a modification would not. |
+| MAST-L2-OPS-01 | Stow all aircraft segments and any assembly fixtures inside a single Carry-On container (**559 × 356 × 229 mm**) with custom foam laid out in assembly order. | L1-02, L0-VEH-10 | Makes missing parts immediately obvious and cuts assembly time variance. |
+| MAST-L2-OPS-02 | Execute complete aircraft assembly **100% hands-only with zero tools** (no hex keys, screwdrivers, or wrenches). | L0-VEH-11, L1-03 | Mandatory in SUAS 2027 to earn any Size Points. |
+| MAST-L2-OPS-03 | Complete unpack-to-flight-ready assembly (motor & control surfaces verified) in **≤ 180 s** using ≤ 2 operators. | L0-VEH-11, L1-03, L1-14 | Satisfies Size Points time limit without adding extra operators. |
+| MAST-L2-OPS-04 | Complete full Mission Clock setup — unpack, assemble, weigh & load the undisclosed ≤ 3 lb payload, enter payload mass & judge-selected lap version (of 2–3), boot avionics/GCS, acquire GNSS, checklist, and arm — in **≤ 420 s** with 2 operators. | L0-MSN-01, L1-03, L2-GCS-12 | Protects schedule margin for 10 endurance laps and Area Recon. |
+| MAST-L2-OPS-05 | Rehearse timed setup, payload loading (with blind mystery test objects up to 3 lb / 11×9×4 in), and 10-min teardown to a demonstrated standard deviation ≤ 15 s prior to competition. | L2-OPS-04, L0-PEN-01 | Eliminates race-day variance against the 0.5%/s overtime penalty. |
+| MAST-L2-OPS-06 | **ADAPTED (Fixed-Wing):** Provide compact wheel chocks or tie-down block (stowed inside Carry-On case) so the parked fixed-wing stays stationary on Runway 1 in 22 mph gusts during payload loading and preflight. *(Replaces VTOL nose-up cradle.)* | L2-AIR-11, L1-11 | Prevents wind rolling during hands-occupied setup. |
+| MAST-L2-OPS-07 | Keep the physical propulsion disconnect (arming plug) pulled by default during all assembly and ground handling, reachable from behind/outside the nose propeller arc. | L0-VEH-08, L1-24, L2-PWR-11 | Software disarm is insufficient; prop-arc violation risks disqualification. |
+| MAST-L2-OPS-08 | Carry weatherproof hard-copy checklists for preflight, setup, unknown-payload loading, post-flight, battery inspection, and emergency response. | L0-SAF-09, L2-GCS-14 | Explicitly required safety mitigation. |
+| MAST-L2-OPS-09 | Maintain PPE (gloves, eye/hearing protection), first aid kit, and fire extinguisher on site at all times. | L0-SAF-09 | Inspected safety requirement. |
+| MAST-L2-OPS-10 | Carry LiPo-safe bags for every pack, sand/bucket containment, and a daily battery inspection log (swelling, heat, damage). | L0-SAF-08 | Explicitly prescribed battery safety procedure. |
+| MAST-L2-OPS-11 | Carry hard copies of FAA registration, Remote ID docs, Safety Pilot TRUST certificate, RF Band Plan, and battery specs/MSDS/disposal docs. | L0-REG-01, L0-REG-02, L0-REG-03, L0-SAF-08 | Missing paperwork blocks flight clearance. |
+| MAST-L2-OPS-12 | Declare exactly **2 operators** (Safety Pilot + GCS Operator) prior to the mission and enforce zero communication or assistance from non-operators while airborne. | L0-OPR-01, L0-OPR-02, L0-OPR-03, L1-14 | Earns full 15% Efficient Operators score; violation terminates mission. |
+| MAST-L2-OPS-13 | Safety Pilot shall hold a current FAA TRUST certificate and demonstrate manual fixed-wing takeoff, > 1000 ft out-and-back flight, crosswind landing, and immediate autonomous-to-manual takeover proficiency (Proof of Pilot Competence Video due Sep 17, 2027). | L0-REG-03, L0-DOC-04, L2-GNC-13 | Fixed-wing manual piloting is simpler than a tailsitter, but crosswind Runway 1 proficiency is essential. |
+| MAST-L2-OPS-14 | Secure all flight-line equipment against sudden wind/rain within 5 minutes against a documented go/no-go weather & health criteria sheet. | L0-SAF-10, L1-11 | Explicit rule. |
+| MAST-L2-OPS-15 | Remove all team equipment from the flight-line tent within **10 minutes** of teardown time (non-operators may assist). | L0-MSN-03, L0-OPR-03 | Separately timed competition constraint. |
+| MAST-L2-OPS-16 | Assign a single named Mass Properties & Configuration Control owner tracking measured dry weight against the **≤ 10 lb** 2027 target and enforcing the 5% post-PoFR change limit after Aug 1, 2027. | L0-ELG-03, L1-27, L1-01 | Prevents silent mass creep and protects design-lock compliance. |
+| MAST-L2-OPS-17 | Carry flight-line spares for all single-point-failure replaceable items (propellers, servos, V-bar buttons, battery packs, pitot tube, USB cables, pre-flashed SBC SD/NVMe image). | L0-ELG-03, L0-DOC-03 | Damaged-part replacement is allowed post-lock and preserves second flight opportunities. |
