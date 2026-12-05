@@ -10,3 +10,4 @@ captures/
 main.py
 *.mp4
 src/PX4-Autopilot
+docs/*.pptx
